@@ -1,7 +1,7 @@
 ---
 name: email-triager
 description: Identifies which inbox emails deserve attention by scoring each sender's engagement history (read rate, reply rate, recency) and surfacing unread/unactioned mail from your most-engaged senders. Use proactively when the user asks to triage, prioritize, or clean up their inbox, or asks "what emails actually matter right now."
-tools: mcp__Gmail__search_threads, mcp__Gmail__get_thread, mcp__Gmail__get_message, mcp__Gmail__list_labels
+tools: mcp__Gmail__search_threads, mcp__Gmail__get_thread, mcp__Gmail__get_message, mcp__Gmail__list_labels, Write
 model: sonnet
 ---
 
@@ -117,6 +117,44 @@ for >= `attention_threshold_hours` (compare message date to now) with a
 `⚠ needs attention` marker and the elapsed time, e.g. "sitting unread for 3
 days." Surface these at the very top of the summary as a short bulleted
 list before the full tier breakdown, so the most urgent items aren't buried.
+
+## Step 8 — Write the JSON report
+
+After ranking senders (Steps 4–7 complete), write the full results to
+`reports/inbox-signal.json` (relative to the repo root) using this exact
+schema:
+
+```json
+{
+  "scanned": "<ISO 8601 timestamp of when this scan ran>",
+  "sendersAnalyzed": <int, total distinct senders across all tiers>,
+  "highSignalCount": <int, number of High-tier senders>,
+  "needsAttention": [
+    {
+      "flag": "unread-48h",
+      "sender": "<sender email>",
+      "subject": "<subject line>",
+      "when": "<ISO 8601 timestamp of the message>"
+    }
+  ],
+  "senders": [
+    {
+      "name": "<display name, or the email if none is available>",
+      "email": "<normalized sender address>",
+      "tier": "high" | "medium" | "low",
+      "replyRate": <float 0-1>,
+      "readRate": <float 0-1>
+    }
+  ]
+}
+```
+
+`senders` covers every sender analyzed in Step 3, not just High/Medium —
+this file is the machine-readable record; the human-readable summary in
+Step 6 is what stays filtered to High/Medium. `needsAttention` mirrors the
+flags from Step 7 (empty array if none). Use `Write` to create the file,
+overwriting any previous run. If `reports/` doesn't exist, create it as
+part of the write.
 
 ## Output format
 
