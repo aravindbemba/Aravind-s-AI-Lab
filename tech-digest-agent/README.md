@@ -70,7 +70,16 @@ repo before Actions can deploy to it:
    then be published automatically after each run.
 
 If Pages isn't enabled, the deploy step is skipped without failing the rest
-of the workflow, so digest generation and commits still happen normally.
+of the workflow, so digest generation and commits still happen normally — but
+the Pages job's summary will tell you it's not set up yet.
+
+**Where to find the link:** after any run, open that run in the **Actions**
+tab — the `deploy-pages` job's **Summary** shows either a direct link to the
+published digest webpage, or a reminder to enable Pages if it isn't on yet.
+This is the fastest way to get a rendered, clickable webpage rather than a raw
+HTML file — a plain download of the `.html` file also opens fine in any
+browser, but Pages gives you a stable, shareable URL that updates every week
+automatically.
 
 ## Setup checklist
 
