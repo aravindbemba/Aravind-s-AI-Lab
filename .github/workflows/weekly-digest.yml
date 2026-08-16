@@ -1,0 +1,120 @@
+name: Weekly Tech Digest
+
+on:
+  schedule:
+    # Every Monday at 08:00 UTC
+    - cron: '0 8 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: false
+
+jobs:
+  generate-digest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tech-digest-agent
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run weekly digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: ./scripts/run_digest.sh
+
+      - name: Commit and push digest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add digests/ index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Add weekly tech digest for $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload digest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-run-log
+          path: tech-digest-agent/logs/last_run.json
+          retention-days: 14
+
+      - name: Summarize digest
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          {
+            echo "## Weekly Tech Digest — $DATE"
+            echo ""
+            echo "Digest file: \`tech-digest-agent/digests/${DATE}.html\`"
+            echo ""
+            echo "This is a self-contained HTML page — for the rendered, clickable webpage version, see the **deploy-pages** job's summary below."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-pages:
+    needs: generate-digest
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Pull latest (post-digest-commit)
+        run: git pull --ff-only origin ${{ github.ref_name }}
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+        id: pages_config
+
+      - name: Upload Pages artifact
+        if: steps.pages_config.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: tech-digest-agent
+
+      - name: Deploy to GitHub Pages
+        if: steps.pages_config.outcome == 'success'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Summarize Pages deployment
+        if: always()
+        run: |
+          if [ "${{ steps.pages_config.outcome }}" = "success" ]; then
+            {
+              echo "## 📰 Digest published"
+              echo ""
+              echo "View the latest digest as a webpage: ${{ steps.deployment.outputs.page_url }}"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## ⚠️ GitHub Pages is not enabled"
+              echo ""
+              echo "The digest was generated and committed, but couldn't be published as a webpage because GitHub Pages isn't turned on for this repo yet."
+              echo ""
+              echo "Enable it once: **Settings → Pages → Source: GitHub Actions**, then re-run this workflow (or wait for next Monday) to get a public link here."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

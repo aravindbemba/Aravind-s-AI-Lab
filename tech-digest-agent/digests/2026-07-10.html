@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Tech &amp; AI Digest — July 10, 2026</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5b5b5b;
+    --card-bg: #f6f6f7;
+    --card-border: #e3e3e5;
+    --accent: #4f46e5;
+    --trend-bg: #eef0ff;
+    --trend-border: #c7cbff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0f13;
+      --fg: #e8e8ea;
+      --muted: #a1a1aa;
+      --card-bg: #17181d;
+      --card-border: #2a2b32;
+      --accent: #818cf8;
+      --trend-bg: #1b1c3a;
+      --trend-border: #34366b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 3rem 1.5rem 5rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  a { color: var(--accent); }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .back-link:hover { color: var(--accent); }
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.02em;
+  }
+  .date-range {
+    color: var(--muted);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+  .intro {
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin-top: 3rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--card-border);
+  }
+  .trend-callout {
+    background: var(--trend-bg);
+    border: 1px solid var(--trend-border);
+    border-radius: 8px;
+    padding: 0.85rem 1.1rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .trend-callout strong { color: var(--accent); }
+  .item {
+    margin-bottom: 1.75rem;
+  }
+  .item h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .item p {
+    margin: 0 0 0.4rem;
+    color: var(--fg);
+  }
+  .item .source {
+    font-size: 0.85rem;
+  }
+  .item .source a {
+    text-decoration: none;
+  }
+  .item .source a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="../index.html">&larr; All digests</a>
+  <h1>Weekly Tech &amp; AI Digest</h1>
+  <p class="date-range">Covering July 3–10, 2026</p>
+
+  <p class="intro">Two threads ran through this week: an AI pricing war that's moved from talking point to actual production traffic, and a fresh round of dealmaking as companies race to lock in compute, talent, and distribution before the next model cycle. Below: models &amp; research, enterprise IT, deals, and the launches worth knowing about.</p>
+
+  <h2>AI Models &amp; Research</h2>
+  <div class="trend-callout"><strong>Trend:</strong> the AI cost war stopped being a talking point this week. Three frontier labs shipped models explicitly priced to undercut their own flagships, while Chinese open models kept eating into paid U.S. enterprise traffic.</div>
+
+  <div class="item">
+    <h3>OpenAI ships the GPT-5.6 family — and undercuts its own flagship on price</h3>
+    <p>OpenAI took GPT-5.6 out of preview and into general availability on July 9 across ChatGPT, Codex, and the API. The lineup splits into three tiers: Sol ($5/$30 per million tokens) for frontier reasoning, Terra (GPT-5.5-level performance at roughly half the cost), and Luna, the cheapest tier at $1/$6 — a clear bet that most production traffic belongs on the cheap tiers, not the flagship.</p>
+    <p class="source"><a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank" rel="noopener">OpenAI</a></p>
+  </div>
+
+  <div class="item">
+    <h3>ChatGPT can finally talk and listen at the same time</h3>
+    <p>OpenAI rolled out GPT-Live-1 and a mini variant on July 8 — its first full-duplex voice models, meaning the model processes what you're saying while it's still speaking and decides many times a second whether to keep talking, pause, or listen. It's now the default voice mode for paid ChatGPT tiers.</p>
+    <p class="source"><a href="https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/" target="_blank" rel="noopener">TechCrunch</a></p>
+  </div>
+
+  <div class="item">
+    <h3>xAI's Grok 4.5 goes straight at Cursor's turf</h3>
+    <p>xAI (now operating as SpaceXAI) shipped Grok 4.5 on July 8, its first model built specifically for coding and long agentic sessions, trained in part on real Cursor session data. Musk pitched it as "Opus-class" performance at roughly 60% lower price than Claude Opus 4.8 or GPT-5.5 — aimed squarely at cost-per-token as the competitive lever.</p>
+    <p class="source"><a href="https://techcrunch.com/2026/07/08/spacexai-releases-grok-4-5-which-elon-describes-as-an-opus-class-model/" target="_blank" rel="noopener">TechCrunch</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Chinese open models are winning the argument on price, not just novelty</h3>
+    <p>Z.ai's GLM 5.2 landed within a point of Anthropic's Opus 4.8 on a widely-watched agentic benchmark at roughly a fifth of the cost, and DeepSeek's V4 Flash undercuts Western pricing by 60–90%. The share of tokens U.S. companies route to Chinese models via OpenRouter has jumped from around 11% to over 30% since February — this is now production workload, not curiosity traffic.</p>
+    <p class="source"><a href="https://www.cnbc.com/2026/07/07/chinese-ai-models-costs-us-openai-anthropic.html" target="_blank" rel="noopener">CNBC</a></p>
+  </div>
+
+  <h2>Enterprise IT &amp; Infrastructure</h2>
+  <div class="trend-callout"><strong>Trend:</strong> the same cost pressure, seen from the buyer's side. Microsoft, Nvidia, and AMD all moved this week to insulate customers — and themselves — from frontier-model sticker shock.</div>
+
+  <div class="item">
+    <h3>Microsoft starts weaning Excel and Outlook off OpenAI and Anthropic</h3>
+    <p>Microsoft has begun quietly routing "commodity" tasks — drafting email replies, simple spreadsheet formulas — inside Excel and Outlook to its own in-house MAI models instead of OpenAI or Anthropic, now handling tens of thousands of prompts weekly. AI chief Mustafa Suleyman said the goal is to eventually eliminate Anthropic spend entirely, though tasks needing frontier-grade reasoning still route out.</p>
+    <p class="source"><a href="https://www.bloomberg.com/news/articles/2026-07-07/microsoft-replaces-openai-anthropic-with-own-ai-in-some-apps" target="_blank" rel="noopener">Bloomberg</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Microsoft puts $2.5B behind an army of AI deployment consultants</h3>
+    <p>Microsoft launched "Frontier Company," a new internal consulting arm dedicating 6,000 engineers and industry experts to help enterprise customers actually extract value from AI deployments — an implicit admission that most enterprise AI pilots aren't translating into results without heavy hand-holding.</p>
+    <p class="source"><a href="https://www.hpcwire.com/bigdatawire/2026/07/06/microsoft-launches-new-2-5b-ai-initiative-with-6000-experts-to-help-enterprises-deploy-a/" target="_blank" rel="noopener">HPCwire</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Nvidia starts financing the GPUs it sells</h3>
+    <p>Nvidia rolled out a revenue-share and buyback financing model letting cloud providers access its Grace Blackwell GB300 GPUs without paying full cost upfront — Nvidia takes a cut of the resulting cloud revenue instead, and will buy back unsold capacity if a provider can't fill it. Launch partners Sharon AI and Firmus Technologies committed to 210,000 GPUs across Australia and Indonesia.</p>
+    <p class="source"><a href="https://www.techtimes.com/articles/319704/20260704/nvidia-revenue-sharing-ai-cloud-debuts-210000-gpus-flywheel-vendor-finance-risk.htm" target="_blank" rel="noopener">Tech Times</a></p>
+  </div>
+
+  <div class="item">
+    <h3>AMD makes its cost-effective-alternative pitch at Advancing AI</h3>
+    <p>AMD used this week's Advancing AI event to push its enterprise infrastructure story, positioning its chips as the price-conscious alternative as customers grow more sensitive to the true cost of AI compute at scale.</p>
+    <p class="source"><a href="https://siliconangle.com/2026/07/07/amd-advancing-ai-enterprise-ai-infrastructure-amdadvancingai/" target="_blank" rel="noopener">SiliconANGLE</a></p>
+  </div>
+
+  <h2>Partnerships, Funding &amp; M&amp;A</h2>
+
+  <div class="item">
+    <h3>Blue Origin takes outside money for the first time — at a $130B valuation</h3>
+    <p>Jeff Bezos' Blue Origin is raising $10 billion in its first-ever external funding round at a $130 billion pre-money valuation, with Coatue leading at roughly $4 billion and Bezos personally committing $2 billion. It's a striking shift for a company funded entirely by Bezos' own Amazon stock sales since 2000, and lands right after SpaceX's blockbuster IPO valued it at $1.75 trillion.</p>
+    <p class="source"><a href="https://techcrunch.com/2026/07/08/blue-origin-reportedly-raising-10b-at-130b-valuation/" target="_blank" rel="noopener">TechCrunch</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Zoom buys its way into AI-powered sales intelligence</h3>
+    <p>Zoom agreed to acquire Seattle startup Common Room, which uses AI agents to track buying signals across a company's customer base, folding it into Zoom's Revenue Accelerator platform. The pitch: pair Common Room's buyer intelligence with the call data Zoom already captures so sales reps know who to reach out to before they ever dial.</p>
+    <p class="source"><a href="https://news.zoom.com/zoom-to-acquire-common-room-bringing-buyer-intelligence-to-its-ai-revenue-platform/" target="_blank" rel="noopener">Zoom</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Mercor buys the startup its own CEO invested in three months ago</h3>
+    <p>AI talent-and-data platform Mercor acquired Deeptune, an Andreessen Horowitz–backed startup building simulated software environments where AI agents practice tasks like navigating spreadsheets or CRMs — notable because Mercor's CEO had personally angel-invested in Deeptune just three months before buying the whole company. It's part of a push to own the full AI-training stack, from human labelers to the virtual sandboxes agents train in.</p>
+    <p class="source"><a href="https://fortune.com/2026/07/09/ai-unicorn-mercor-acquires-deeptune-brendan-foody-investor-a16z-openai-anthropic/" target="_blank" rel="noopener">Fortune</a></p>
+  </div>
+
+  <h2>Notable Launches</h2>
+  <div class="trend-callout"><strong>Trend:</strong> coding tools kept getting more agentic. Two major developer platforms shipped deeper multi-agent workflows in the same week.</div>
+
+  <div class="item">
+    <h3>Xcode adds a release candidate built around AI agents</h3>
+    <p>Apple shipped Xcode 26.3 as a release candidate on July 8, letting coding agents like Claude Agent and Codex search documentation, explore a project's file structure, update settings, and visually verify their own work via Xcode Previews.</p>
+    <p class="source"><a href="https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/" target="_blank" rel="noopener">Apple Newsroom</a></p>
+  </div>
+
+  <div class="item">
+    <h3>GitHub Copilot adds tools for running — and paying for — multiple agents at once</h3>
+    <p>A wave of VS Code releases culminating July 8 added features for managing parallel Copilot agent sessions, choosing which model handles which task, and tracking per-agent usage cost — a sign that "one agent, one task" workflows are giving way to fleets of agents running concurrently.</p>
+    <p class="source"><a href="https://github.blog/changelog/2026-07-08-github-copilot-in-visual-studio-code-june-2026-releases/" target="_blank" rel="noopener">GitHub Changelog</a></p>
+  </div>
+
+  <div class="item">
+    <h3>Meta brings AI photo editing straight into WhatsApp and Instagram chat</h3>
+    <p>Meta rolled out "Muse Image," a new AI image generator, directly into the Meta AI app, WhatsApp, and Instagram this week, letting users generate or edit photos — change lighting, restore old pictures — from a text prompt, alongside 30-plus new AI effects for Instagram Stories.</p>
+    <p class="source"><a href="https://9to5mac.com/2026/07/07/meta-ai-app-adds-image-generation-also-powering-whatsapp-and-instagram-features/" target="_blank" rel="noopener">9to5Mac</a></p>
+  </div>
+
+  <footer>Generated by the tech-digest-agent. <a href="../index.html">Back to all digests</a>.</footer>
+</main>
+</body>
+</html>
